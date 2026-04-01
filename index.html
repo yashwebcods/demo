@@ -1,0 +1,1735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beyond the Plan – The Podcast for Forward Thinkers</title>
+  <meta name="description" content="Beyond the Plan is the podcast that goes deeper than the playbook—real conversations with visionary leaders, entrepreneurs, and changemakers." />
+  <meta name="keywords" content="podcast, planning, leadership, entrepreneurship, strategy, beyond the plan" />
+  <meta property="og:title" content="Beyond the Plan Podcast" />
+  <meta property="og:description" content="Real conversations with visionary leaders and changemakers." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ===== CSS VARIABLES ===== */
+    :root {
+      --navy:      #0a1628;
+      --deep-teal: #0d3b4f;
+      --teal:      #0e7490;
+      --cyan:      #06b6d4;
+      --mint:      #10d9a0;
+      --seafoam:   #6ee7d4;
+      --ice:       #e0f7fa;
+      --white:     #f8fffe;
+      --muted:     #a8c4cc;
+      --card-bg:   #0f2235;
+      --border:    rgba(14,116,144,.25);
+      --grad-hero: linear-gradient(135deg, #0a1628 0%, #0d3b4f 55%, #083344 100%);
+      --grad-teal: linear-gradient(135deg, #0e7490 0%, #10d9a0 100%);
+      --grad-mint: linear-gradient(90deg, #06b6d4 0%, #10d9a0 100%);
+      --font-display: 'Cormorant Garamond', serif;
+      --font-body:    'DM Sans', sans-serif;
+      --font-mono:    'DM Mono', monospace;
+      --radius: 12px;
+      --radius-lg: 20px;
+      --transition: .35s cubic-bezier(.4,0,.2,1);
+    }
+
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: var(--font-body);
+      background: var(--navy);
+      color: var(--white);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { cursor: pointer; font-family: var(--font-body); border: none; background: none; }
+    ul { list-style: none; }
+
+    /* ===== SCROLLBAR ===== */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--navy); }
+    ::-webkit-scrollbar-thumb { background: var(--teal); border-radius: 3px; }
+
+    /* ===== GRAIN OVERLAY ===== */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: .45;
+    }
+
+    /* ===== NAVBAR ===== */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%;
+      height: 70px;
+      background: rgba(10,22,40,.85);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      transition: var(--transition);
+    }
+    .nav.scrolled { background: rgba(10,22,40,.97); box-shadow: 0 4px 30px rgba(0,0,0,.4); }
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+      font-family: var(--font-display);
+      font-size: 1.35rem; font-weight: 700;
+      letter-spacing: .02em; color: var(--white);
+    }
+    .nav-logo .logo-icon {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: var(--grad-teal);
+      display: flex; align-items: center; justify-content: center;
+      font-size: .85rem; font-weight: 700; color: var(--navy);
+      font-family: var(--font-display); letter-spacing: -.02em;
+    }
+    .nav-links { display: flex; align-items: center; gap: 6px; }
+    .nav-links a {
+      padding: 7px 14px;
+      font-size: .82rem; font-weight: 500; letter-spacing: .05em;
+      text-transform: uppercase; color: var(--muted);
+      border-radius: 8px;
+      transition: var(--transition);
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--white); background: rgba(14,116,144,.2); }
+    .nav-cta {
+      padding: 9px 20px;
+      background: var(--grad-mint);
+      color: var(--navy) !important;
+      font-weight: 600 !important;
+      border-radius: 8px !important;
+    }
+    .nav-cta:hover { opacity: .88; transform: translateY(-1px); }
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      padding: 8px; border-radius: 8px; background: rgba(14,116,144,.15);
+    }
+    .hamburger span { width: 22px; height: 2px; background: var(--white); border-radius: 2px; transition: var(--transition); }
+    .mobile-menu {
+      display: none; position: fixed; inset: 70px 0 0;
+      background: rgba(10,22,40,.97); backdrop-filter: blur(20px);
+      flex-direction: column; align-items: center; justify-content: center;
+      gap: 8px; z-index: 999; padding: 40px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      width: 100%; text-align: center; padding: 14px;
+      font-size: 1rem; font-weight: 500; letter-spacing: .06em;
+      text-transform: uppercase; color: var(--muted);
+      border-radius: var(--radius); border: 1px solid transparent;
+      transition: var(--transition);
+    }
+    .mobile-menu a:hover { color: var(--white); border-color: var(--border); background: rgba(14,116,144,.15); }
+    .mobile-menu .nav-cta { background: var(--grad-mint); color: var(--navy) !important; border: none; }
+
+    /* ===== PAGES ===== */
+    .page { display: none; min-height: 100vh; padding-top: 70px; }
+    .page.active { display: block; }
+
+    /* ===== HERO SECTION ===== */
+    .hero {
+      min-height: calc(100vh - 70px);
+      background: var(--grad-hero);
+      position: relative; overflow: hidden;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center; padding: 60px 5% 80px;
+    }
+    .hero-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(14,116,144,.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(14,116,144,.06) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .hero-glow {
+      position: absolute; top: -20%; left: 50%; transform: translateX(-50%);
+      width: 800px; height: 600px; border-radius: 50%;
+      background: radial-gradient(ellipse, rgba(6,182,212,.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 7px 16px;
+      background: rgba(16,217,160,.1); border: 1px solid rgba(16,217,160,.3);
+      border-radius: 100px;
+      font-size: .78rem; font-weight: 600; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--mint);
+      margin-bottom: 28px;
+      animation: fadeUp .8s ease both;
+    }
+    .hero-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--mint); animation: pulse 1.8s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(1.3)} }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      font-weight: 700; line-height: 1.05;
+      letter-spacing: -.02em; color: var(--white);
+      animation: fadeUp .8s .15s ease both;
+    }
+    .hero h1 em { font-style: italic; color: var(--cyan); }
+    .hero-sub {
+      max-width: 580px; margin: 28px auto 0;
+      font-size: 1.05rem; color: var(--muted); line-height: 1.75;
+      animation: fadeUp .8s .3s ease both;
+    }
+    .hero-actions {
+      display: flex; align-items: center; justify-content: center;
+      gap: 14px; margin-top: 42px; flex-wrap: wrap;
+      animation: fadeUp .8s .45s ease both;
+    }
+    .btn-primary {
+      padding: 14px 32px;
+      background: var(--grad-mint);
+      color: var(--navy); font-weight: 700; font-size: .92rem;
+      letter-spacing: .04em; text-transform: uppercase;
+      border-radius: 10px; border: none;
+      transition: var(--transition); cursor: pointer;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(16,217,160,.3); }
+    .btn-outline {
+      padding: 14px 32px;
+      background: transparent; color: var(--white);
+      font-weight: 600; font-size: .92rem;
+      letter-spacing: .04em; text-transform: uppercase;
+      border-radius: 10px; border: 1px solid rgba(255,255,255,.2);
+      transition: var(--transition); cursor: pointer;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-outline:hover { background: rgba(255,255,255,.07); border-color: rgba(255,255,255,.4); transform: translateY(-2px); }
+    .hero-stats {
+      display: flex; align-items: center; gap: 40px;
+      margin-top: 60px; flex-wrap: wrap; justify-content: center;
+      animation: fadeUp .8s .6s ease both;
+    }
+    .stat { text-align: center; }
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 2.4rem; font-weight: 700; color: var(--white); line-height: 1;
+    }
+    .stat-num span { color: var(--mint); }
+    .stat-label { font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+    .stat-divider { width: 1px; height: 44px; background: var(--border); }
+    .platform-strip {
+      margin-top: 60px; width: 100%;
+      border-top: 1px solid var(--border);
+      padding-top: 32px;
+      animation: fadeUp .8s .75s ease both;
+    }
+    .platform-strip p { font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 20px; }
+    .platform-icons { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+    .platform-pill {
+      padding: 9px 18px;
+      background: rgba(14,116,144,.15); border: 1px solid var(--border);
+      border-radius: 100px; font-size: .8rem; font-weight: 500; color: var(--seafoam);
+      display: flex; align-items: center; gap: 7px;
+      transition: var(--transition); cursor: pointer;
+    }
+    .platform-pill:hover { background: rgba(14,116,144,.3); border-color: var(--teal); color: var(--white); }
+    .platform-pill svg { width: 14px; height: 14px; }
+
+    /* ===== FEATURED EPISODES ON HOME ===== */
+    .section { padding: 90px 5%; }
+    .section-header { margin-bottom: 48px; }
+    .section-tag {
+      display: inline-block; font-size: .72rem; font-weight: 600;
+      letter-spacing: .14em; text-transform: uppercase;
+      color: var(--mint); margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700; line-height: 1.15; color: var(--white);
+    }
+    .section-title em { font-style: italic; color: var(--cyan); }
+    .section-desc { margin-top: 12px; color: var(--muted); max-width: 520px; font-size: .95rem; line-height: 1.7; }
+    .section-header-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    .link-arrow {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: .82rem; font-weight: 600; letter-spacing: .06em;
+      text-transform: uppercase; color: var(--cyan);
+      transition: var(--transition);
+    }
+    .link-arrow:hover { gap: 10px; }
+    .link-arrow svg { width: 14px; height: 14px; }
+
+    /* ===== EPISODE CARDS ===== */
+    .episodes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; }
+    .episode-card {
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); overflow: hidden;
+      transition: var(--transition);
+      position: relative;
+    }
+    .episode-card:hover { transform: translateY(-5px); border-color: rgba(14,116,144,.5); box-shadow: 0 20px 60px rgba(0,0,0,.4); }
+    .episode-card-thumb {
+      height: 200px; position: relative;
+      background: linear-gradient(135deg, #0d3b4f 0%, #0e7490 100%);
+      overflow: hidden;
+    }
+    .episode-card-thumb .thumb-pattern {
+      position: absolute; inset: 0;
+      background-image: radial-gradient(circle at 30% 50%, rgba(16,217,160,.15) 0%, transparent 60%),
+        radial-gradient(circle at 80% 20%, rgba(6,182,212,.1) 0%, transparent 50%);
+    }
+    .episode-num {
+      position: absolute; top: 16px; left: 16px;
+      font-family: var(--font-mono); font-size: .7rem; font-weight: 500;
+      color: var(--mint); letter-spacing: .1em;
+      background: rgba(10,22,40,.7); border: 1px solid rgba(16,217,160,.2);
+      padding: 4px 10px; border-radius: 6px;
+    }
+    .play-btn {
+      position: absolute; bottom: 16px; right: 16px;
+      width: 46px; height: 46px; border-radius: 50%;
+      background: var(--grad-mint);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: var(--transition);
+    }
+    .play-btn:hover { transform: scale(1.1); box-shadow: 0 8px 25px rgba(16,217,160,.4); }
+    .play-btn svg { width: 16px; height: 16px; fill: var(--navy); margin-left: 2px; }
+    .episode-card-body { padding: 22px 22px 24px; }
+    .episode-meta { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .episode-tag {
+      font-size: .68rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--cyan); background: rgba(6,182,212,.1); border: 1px solid rgba(6,182,212,.2);
+      padding: 3px 9px; border-radius: 5px;
+    }
+    .episode-dur { font-size: .76rem; color: var(--muted); font-family: var(--font-mono); }
+    .episode-card h3 { font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; line-height: 1.3; color: var(--white); margin-bottom: 8px; }
+    .episode-card p { font-size: .85rem; color: var(--muted); line-height: 1.65; margin-bottom: 16px; }
+    .episode-guest { display: flex; align-items: center; gap: 10px; }
+    .guest-avatar {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: var(--grad-teal);
+      display: flex; align-items: center; justify-content: center;
+      font-size: .7rem; font-weight: 700; color: var(--navy); flex-shrink: 0;
+    }
+    .guest-name { font-size: .8rem; font-weight: 600; color: var(--seafoam); }
+    .guest-title-sm { font-size: .72rem; color: var(--muted); }
+
+    /* ===== DARK BAND ===== */
+    .dark-band {
+      background: var(--card-bg);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* ===== TESTIMONIAL / PULL QUOTE ===== */
+    .quote-block {
+      max-width: 800px; margin: 0 auto; text-align: center; padding: 80px 5%;
+    }
+    .quote-icon { font-size: 5rem; line-height: 1; color: var(--teal); font-family: var(--font-display); opacity: .4; margin-bottom: -20px; }
+    .quote-text {
+      font-family: var(--font-display);
+      font-size: clamp(1.4rem, 3vw, 2.1rem);
+      font-style: italic; font-weight: 400; line-height: 1.5; color: var(--white);
+    }
+    .quote-author { margin-top: 24px; font-size: .82rem; letter-spacing: .12em; text-transform: uppercase; color: var(--mint); }
+
+    /* ===== GUESTS PAGE ===== */
+    .guests-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 22px; }
+    .guest-card {
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 28px 24px; text-align: center;
+      transition: var(--transition);
+    }
+    .guest-card:hover { transform: translateY(-4px); border-color: rgba(14,116,144,.5); box-shadow: 0 16px 50px rgba(0,0,0,.35); }
+    .guest-card-avatar {
+      width: 80px; height: 80px; border-radius: 50%; margin: 0 auto 16px;
+      background: var(--grad-teal);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; color: var(--navy);
+      border: 3px solid rgba(16,217,160,.3);
+    }
+    .guest-card h3 { font-family: var(--font-display); font-size: 1.15rem; font-weight: 600; color: var(--white); margin-bottom: 4px; }
+    .guest-card .role { font-size: .78rem; color: var(--cyan); margin-bottom: 4px; font-weight: 500; letter-spacing: .04em; }
+    .guest-card .company { font-size: .76rem; color: var(--muted); margin-bottom: 14px; }
+    .guest-card p { font-size: .82rem; color: var(--muted); line-height: 1.6; margin-bottom: 16px; }
+    .guest-ep-link {
+      font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+      color: var(--mint); display: inline-flex; align-items: center; gap: 5px;
+      border: 1px solid rgba(16,217,160,.25); padding: 6px 14px; border-radius: 6px;
+      transition: var(--transition);
+    }
+    .guest-ep-link:hover { background: rgba(16,217,160,.1); }
+
+    /* ===== HOST PAGE ===== */
+    .host-layout { display: grid; grid-template-columns: 1fr 1.6fr; gap: 60px; align-items: start; }
+    .host-photo-wrap { position: sticky; top: 90px; }
+    .host-photo {
+      border-radius: var(--radius-lg); overflow: hidden;
+      background: linear-gradient(135deg, #0d3b4f 0%, #0e7490 50%, #083344 100%);
+      aspect-ratio: 3/4; display: flex; align-items: flex-end;
+      padding: 30px; position: relative;
+    }
+    .host-photo-bg {
+      position: absolute; inset: 0;
+      background-image: radial-gradient(circle at 40% 35%, rgba(16,217,160,.15) 0%, transparent 55%),
+        radial-gradient(circle at 70% 70%, rgba(6,182,212,.1) 0%, transparent 50%);
+    }
+    .host-photo-initials {
+      font-family: var(--font-display); font-size: 8rem; font-weight: 700;
+      color: rgba(255,255,255,.06); position: absolute; top: 20px; left: 20px; line-height: 1;
+      user-select: none;
+    }
+    .host-photo-card {
+      position: relative; z-index: 1; background: rgba(10,22,40,.8); backdrop-filter: blur(10px);
+      border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 16px 20px; width: 100%;
+    }
+    .host-photo-card h3 { font-family: var(--font-display); font-size: 1.2rem; color: var(--white); }
+    .host-photo-card p { font-size: .78rem; color: var(--mint); letter-spacing: .06em; margin-top: 2px; }
+    .host-content h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 700; line-height: 1.1; color: var(--white); margin-bottom: 6px;
+    }
+    .host-content h1 em { font-style: italic; color: var(--cyan); }
+    .host-content .host-headline { font-size: .9rem; color: var(--mint); letter-spacing: .08em; text-transform: uppercase; font-weight: 600; margin-bottom: 28px; }
+    .host-content p { font-size: .95rem; color: var(--muted); line-height: 1.8; margin-bottom: 18px; }
+    .host-credentials { display: flex; flex-wrap: wrap; gap: 10px; margin: 28px 0; }
+    .cred-badge {
+      display: flex; align-items: center; gap: 8px;
+      padding: 9px 16px; background: rgba(14,116,144,.12);
+      border: 1px solid var(--border); border-radius: 8px;
+      font-size: .8rem; font-weight: 500; color: var(--seafoam);
+    }
+    .cred-badge svg { width: 14px; height: 14px; color: var(--mint); }
+    .host-social { display: flex; gap: 12px; margin-top: 32px; }
+    .social-btn {
+      padding: 10px 20px; border-radius: 9px;
+      font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+      border: 1px solid var(--border); color: var(--seafoam);
+      display: flex; align-items: center; gap: 7px;
+      transition: var(--transition);
+    }
+    .social-btn:hover { border-color: var(--teal); background: rgba(14,116,144,.15); }
+
+    /* ===== KNOWLEDGE HUB ===== */
+    .resources-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
+    .resource-card {
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 28px;
+      display: flex; flex-direction: column;
+      transition: var(--transition);
+    }
+    .resource-card:hover { transform: translateY(-4px); border-color: rgba(14,116,144,.5); }
+    .resource-icon {
+      width: 52px; height: 52px; border-radius: 12px;
+      background: rgba(6,182,212,.12); border: 1px solid rgba(6,182,212,.2);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 18px;
+    }
+    .resource-icon svg { width: 24px; height: 24px; color: var(--cyan); }
+    .resource-type {
+      font-size: .68rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--mint); margin-bottom: 8px;
+    }
+    .resource-card h3 { font-family: var(--font-display); font-size: 1.2rem; font-weight: 600; color: var(--white); line-height: 1.3; margin-bottom: 10px; }
+    .resource-card p { font-size: .84rem; color: var(--muted); line-height: 1.65; flex: 1; margin-bottom: 20px; }
+    .resource-cta {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 10px 20px; border-radius: 8px;
+      background: rgba(16,217,160,.1); border: 1px solid rgba(16,217,160,.25);
+      font-size: .78rem; font-weight: 600; letter-spacing: .07em; text-transform: uppercase;
+      color: var(--mint); transition: var(--transition);
+    }
+    .resource-cta:hover { background: rgba(16,217,160,.2); }
+    .resource-cta svg { width: 14px; height: 14px; }
+
+    /* ===== SPONSORS ===== */
+    .sponsor-tiers { display: flex; flex-direction: column; gap: 48px; }
+    .sponsor-tier-label {
+      font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 20px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .sponsor-tier-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+    .sponsor-logos { display: flex; flex-wrap: wrap; gap: 16px; }
+    .sponsor-logo-card {
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 24px 32px;
+      display: flex; align-items: center; justify-content: center;
+      min-width: 160px;
+      transition: var(--transition);
+    }
+    .sponsor-logo-card:hover { border-color: var(--teal); background: rgba(14,116,144,.1); }
+    .sponsor-logo-card span { font-family: var(--font-display); font-size: 1.3rem; color: var(--muted); font-weight: 600; }
+    .sponsor-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px; margin: 60px 0; }
+    .s-stat {
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 28px 24px; text-align: center;
+    }
+    .s-stat .num { font-family: var(--font-display); font-size: 2.4rem; font-weight: 700; color: var(--white); }
+    .s-stat .num span { color: var(--mint); }
+    .s-stat .lbl { font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+    .sponsor-packages { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; margin-top: 50px; }
+    .pkg-card {
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 32px;
+      position: relative; transition: var(--transition);
+    }
+    .pkg-card.featured { border-color: var(--teal); background: linear-gradient(135deg, rgba(13,59,79,.8) 0%, rgba(10,22,40,.95) 100%); }
+    .pkg-card:hover { transform: translateY(-4px); }
+    .pkg-badge {
+      position: absolute; top: -12px; left: 24px;
+      background: var(--grad-mint); color: var(--navy);
+      font-size: .68rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+      padding: 4px 12px; border-radius: 6px;
+    }
+    .pkg-card h3 { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; color: var(--white); margin-bottom: 6px; }
+    .pkg-price { font-size: 1.8rem; font-weight: 700; color: var(--cyan); margin: 10px 0 16px; }
+    .pkg-price span { font-size: .9rem; color: var(--muted); font-weight: 400; }
+    .pkg-features { margin-bottom: 24px; }
+    .pkg-features li {
+      font-size: .84rem; color: var(--muted); padding: 7px 0;
+      border-bottom: 1px solid rgba(255,255,255,.05);
+      display: flex; align-items: center; gap: 9px;
+    }
+    .pkg-features li::before { content: '✓'; color: var(--mint); font-weight: 700; font-size: .8rem; }
+
+    /* ===== FORMS ===== */
+    .form-card {
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 40px;
+      max-width: 680px;
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .form-group { display: flex; flex-direction: column; gap: 7px; }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-group label { font-size: .78rem; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--seafoam); }
+    .form-group input, .form-group textarea, .form-group select {
+      background: rgba(255,255,255,.04); border: 1px solid var(--border);
+      border-radius: 9px; padding: 12px 16px;
+      font-family: var(--font-body); font-size: .9rem; color: var(--white);
+      transition: var(--transition); outline: none; resize: vertical;
+    }
+    .form-group input::placeholder, .form-group textarea::placeholder { color: rgba(168,196,204,.4); }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+      border-color: var(--teal); background: rgba(14,116,144,.1);
+      box-shadow: 0 0 0 3px rgba(14,116,144,.15);
+    }
+    .form-group select option { background: var(--navy); color: var(--white); }
+    .form-group textarea { min-height: 130px; }
+    .form-submit {
+      margin-top: 24px; width: 100%;
+      padding: 15px 32px; background: var(--grad-mint);
+      color: var(--navy); font-weight: 700; font-size: .92rem;
+      letter-spacing: .06em; text-transform: uppercase;
+      border-radius: 10px; border: none; cursor: pointer;
+      transition: var(--transition);
+    }
+    .form-submit:hover { transform: translateY(-2px); box-shadow: 0 10px 35px rgba(16,217,160,.3); }
+
+    /* ===== SUBSCRIBE ===== */
+    .subscribe-hero {
+      background: linear-gradient(135deg, #0d3b4f 0%, #083344 100%);
+      padding: 90px 5%; text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .subscribe-hero .bg-glow {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 600px; height: 400px;
+      background: radial-gradient(ellipse, rgba(16,217,160,.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .subscribe-hero h1 { font-family: var(--font-display); font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 700; color: var(--white); position: relative; }
+    .subscribe-hero p { font-size: 1rem; color: var(--muted); max-width: 500px; margin: 16px auto 0; line-height: 1.75; position: relative; }
+    .newsletter-form {
+      max-width: 520px; margin: 0 auto;
+      display: flex; gap: 12px; margin-top: 36px; position: relative;
+    }
+    .newsletter-form input {
+      flex: 1; background: rgba(255,255,255,.06); border: 1px solid var(--border);
+      border-radius: 10px; padding: 14px 20px;
+      font-family: var(--font-body); font-size: .9rem; color: var(--white);
+      outline: none; transition: var(--transition);
+    }
+    .newsletter-form input:focus { border-color: var(--teal); background: rgba(14,116,144,.12); }
+    .newsletter-form button {
+      padding: 14px 28px; background: var(--grad-mint);
+      color: var(--navy); font-weight: 700; font-size: .85rem;
+      letter-spacing: .06em; text-transform: uppercase;
+      border-radius: 10px; border: none; cursor: pointer;
+      transition: var(--transition); white-space: nowrap;
+    }
+    .newsletter-form button:hover { transform: translateY(-1px); box-shadow: 0 8px 25px rgba(16,217,160,.3); }
+    .platform-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; margin-top: 50px; }
+    .platform-card {
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px 16px; text-align: center;
+      transition: var(--transition); cursor: pointer;
+    }
+    .platform-card:hover { border-color: var(--teal); transform: translateY(-3px); background: rgba(14,116,144,.1); }
+    .platform-card .icon { font-size: 2rem; margin-bottom: 10px; }
+    .platform-card h4 { font-size: .9rem; font-weight: 600; color: var(--white); margin-bottom: 4px; }
+    .platform-card p { font-size: .76rem; color: var(--muted); }
+
+    /* ===== PAGE HERO MINI ===== */
+    .page-hero {
+      background: linear-gradient(135deg, #0a1628 0%, #0d3b4f 100%);
+      padding: 70px 5% 60px;
+      border-bottom: 1px solid var(--border);
+      position: relative; overflow: hidden;
+    }
+    .page-hero .bg-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(14,116,144,.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(14,116,144,.05) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .page-hero-inner { position: relative; max-width: 700px; }
+    .page-hero h1 { font-family: var(--font-display); font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 700; color: var(--white); line-height: 1.1; }
+    .page-hero h1 em { font-style: italic; color: var(--cyan); }
+    .page-hero p { font-size: .95rem; color: var(--muted); line-height: 1.75; margin-top: 14px; max-width: 550px; }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: #070f1c;
+      border-top: 1px solid var(--border);
+      padding: 60px 5% 40px;
+    }
+    .footer-grid { display: grid; grid-template-columns: 1.8fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 50px; }
+    .footer-brand h3 { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; color: var(--white); margin-bottom: 12px; }
+    .footer-brand p { font-size: .84rem; color: var(--muted); line-height: 1.7; max-width: 280px; }
+    .footer-col h4 { font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--seafoam); margin-bottom: 16px; }
+    .footer-col ul li { margin-bottom: 10px; }
+    .footer-col ul li a { font-size: .84rem; color: var(--muted); transition: color var(--transition); }
+    .footer-col ul li a:hover { color: var(--white); }
+    .footer-bottom {
+      border-top: 1px solid var(--border); padding-top: 28px;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 14px;
+    }
+    .footer-bottom p { font-size: .78rem; color: var(--muted); }
+    .footer-bottom .social-row { display: flex; gap: 12px; }
+    .footer-bottom .social-row a {
+      width: 34px; height: 34px; border-radius: 8px;
+      background: rgba(14,116,144,.15); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted); font-size: .75rem; font-weight: 700;
+      transition: var(--transition);
+    }
+    .footer-bottom .social-row a:hover { background: rgba(14,116,144,.3); color: var(--white); border-color: var(--teal); }
+
+    /* ===== TOAST ===== */
+    .toast {
+      position: fixed; bottom: 30px; right: 30px; z-index: 9000;
+      background: var(--card-bg); border: 1px solid rgba(16,217,160,.35);
+      border-radius: var(--radius); padding: 14px 20px;
+      display: flex; align-items: center; gap: 10px;
+      font-size: .85rem; color: var(--white);
+      box-shadow: 0 10px 40px rgba(0,0,0,.5);
+      transform: translateY(100px); opacity: 0;
+      transition: .4s cubic-bezier(.34,1.56,.64,1);
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+    .toast .check { color: var(--mint); font-size: 1rem; }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { animation: fadeUp .7s ease both; }
+    .fade-up-1 { animation-delay: .1s; }
+    .fade-up-2 { animation-delay: .2s; }
+    .fade-up-3 { animation-delay: .3s; }
+    .fade-up-4 { animation-delay: .4s; }
+
+    /* ===== UTILITY ===== */
+    .container { max-width: 1200px; margin: 0 auto; }
+    .text-center { text-align: center; }
+    .mt-8 { margin-top: 8px; }
+    .mt-16 { margin-top: 16px; }
+    .mt-32 { margin-top: 32px; }
+    .chip {
+      display: inline-block; font-size: .72rem; font-weight: 600; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--mint);
+      background: rgba(16,217,160,.1); border: 1px solid rgba(16,217,160,.2);
+      padding: 4px 12px; border-radius: 100px; margin-bottom: 16px;
+    }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+    .divider { height: 1px; background: var(--border); margin: 0; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .host-layout { grid-template-columns: 1fr; }
+      .host-photo-wrap { position: static; }
+      .host-photo { aspect-ratio: 16/7; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .hero h1 { font-size: clamp(2.4rem, 10vw, 4rem); }
+      .stat-divider { display: none; }
+      .hero-stats { gap: 24px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-group.full { grid-column: 1; }
+      .newsletter-form { flex-direction: column; }
+      .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+      .two-col { grid-template-columns: 1fr; gap: 30px; }
+    }
+    @media (max-width: 480px) {
+      .section { padding: 60px 5%; }
+      .hero { padding: 40px 5% 60px; }
+      .hero-actions { flex-direction: column; width: 100%; }
+      .btn-primary, .btn-outline { width: 100%; justify-content: center; }
+    }
+
+    /* Episode page filter */
+    .filter-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 36px; }
+    .filter-btn {
+      padding: 8px 18px; border-radius: 100px;
+      font-size: .78rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+      border: 1px solid var(--border); color: var(--muted);
+      transition: var(--transition); cursor: pointer;
+      background: transparent;
+    }
+    .filter-btn.active, .filter-btn:hover { border-color: var(--teal); color: var(--white); background: rgba(14,116,144,.15); }
+
+    /* Become a guest */
+    .checklist { display: flex; flex-direction: column; gap: 12px; margin: 24px 0; }
+    .checklist li {
+      display: flex; align-items: flex-start; gap: 12px;
+      font-size: .88rem; color: var(--muted); line-height: 1.6;
+    }
+    .checklist li .icon { color: var(--mint); font-size: 1rem; flex-shrink: 0; margin-top: 1px; }
+    .audience-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; margin: 32px 0; }
+    .audience-card {
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 18px 16px; text-align: center;
+    }
+    .audience-card .emoji { font-size: 1.8rem; margin-bottom: 8px; }
+    .audience-card p { font-size: .8rem; color: var(--seafoam); font-weight: 500; }
+  </style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="nav" id="navbar">
+  <a class="nav-logo" href="#" onclick="showPage('home')">
+    <div class="logo-icon">BTP</div>
+    Beyond the Plan
+  </a>
+  <div class="nav-links">
+    <a href="#" onclick="showPage('home')" class="active" data-page="home">Home</a>
+    <a href="#" onclick="showPage('episodes')" data-page="episodes">Episodes</a>
+    <a href="#" onclick="showPage('guests')" data-page="guests">Guests</a>
+    <a href="#" onclick="showPage('host')" data-page="host">Host</a>
+    <a href="#" onclick="showPage('hub')" data-page="hub">Knowledge Hub</a>
+    <a href="#" onclick="showPage('sponsors')" data-page="sponsors">Sponsors</a>
+    <a href="#" onclick="showPage('become-guest')" data-page="become-guest">Become a Guest</a>
+    <a href="#" onclick="showPage('subscribe')" data-page="subscribe" class="nav-cta">Subscribe</a>
+  </div>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#" onclick="showPage('home');toggleMenu()">Home</a>
+  <a href="#" onclick="showPage('episodes');toggleMenu()">Episodes</a>
+  <a href="#" onclick="showPage('guests');toggleMenu()">Guests</a>
+  <a href="#" onclick="showPage('host');toggleMenu()">Host</a>
+  <a href="#" onclick="showPage('hub');toggleMenu()">Knowledge Hub</a>
+  <a href="#" onclick="showPage('sponsors');toggleMenu()">Sponsors</a>
+  <a href="#" onclick="showPage('become-guest');toggleMenu()">Become a Guest</a>
+  <a href="#" onclick="showPage('subscribe');toggleMenu()" class="nav-cta">Subscribe</a>
+</div>
+
+<!-- ===================== HOME PAGE ===================== -->
+<div class="page active" id="page-home">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-grid"></div>
+    <div class="hero-glow"></div>
+    <span class="hero-badge"><span class="dot"></span> New Episode Every Tuesday</span>
+    <h1>Go <em>Beyond<br>the Plan</em></h1>
+    <p class="hero-sub">Raw, unscripted conversations with the visionaries, founders, and strategists who stopped following the roadmap — and started making one.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="showPage('episodes')">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M8 5v14l11-7z"/></svg>
+        Listen Now
+      </button>
+      <button class="btn-outline" onclick="showPage('subscribe')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        Subscribe Free
+      </button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">180<span>+</span></div><div class="stat-label">Episodes</div></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><div class="stat-num">50<span>K+</span></div><div class="stat-label">Monthly Listeners</div></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><div class="stat-num">120<span>+</span></div><div class="stat-label">Expert Guests</div></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><div class="stat-num">4.9<span>★</span></div><div class="stat-label">Avg Rating</div></div>
+    </div>
+    <div class="platform-strip">
+      <p>Available on all major platforms</p>
+      <div class="platform-icons">
+        <div class="platform-pill">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+          Spotify
+        </div>
+        <div class="platform-pill">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.5 14.424a.622.622 0 01-.857.208c-2.348-1.435-5.304-1.76-8.785-.964a.622.622 0 01-.277-1.215c3.809-.87 7.077-.496 9.712 1.115a.623.623 0 01.207.856zm1.2-2.668a.778.778 0 01-1.07.257c-2.687-1.652-6.785-2.13-9.965-1.166a.777.777 0 01-.966-.519.777.777 0 01.52-.966c3.632-1.102 8.147-.568 11.224 1.324a.778.778 0 01.257 1.07zm.103-2.775C14.25 9.244 9.438 9.089 6.737 9.9a.935.935 0 01-.585-1.778c3.092-.944 8.232-.762 11.48 1.395a.934.934 0 01-.93 1.464z"/></svg>
+          Apple Podcasts
+        </div>
+        <div class="platform-pill">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          YouTube
+        </div>
+        <div class="platform-pill">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.376 0 0 5.376 0 12s5.376 12 12 12 12-5.376 12-12S18.624 0 12 0zM9.36 16.728H6.648V9.36H9.36v7.368zM8.004 8.208a1.572 1.572 0 110-3.144 1.572 1.572 0 010 3.144zM17.352 16.728h-2.712v-3.588c0-1.008-.02-2.304-1.404-2.304-1.404 0-1.62 1.092-1.62 2.232v3.66H8.904V9.36h2.604v1.188h.036c.36-.684 1.24-1.404 2.556-1.404 2.736 0 3.24 1.8 3.24 4.14v3.444h.012z"/></svg>
+          Amazon Music
+        </div>
+        <div class="platform-pill">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c5.514 0 10 4.486 10 10s-4.486 10-10 10S2 17.514 2 12 6.486 2 12 2zm0-2C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm-.5 6.5a.5.5 0 00-.5.5v8a.5.5 0 00.8.4l6-4a.5.5 0 000-.8l-6-4a.5.5 0 00-.3-.1z"/></svg>
+          Google Podcasts
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Latest Episodes -->
+  <section class="section">
+    <div class="section-header-row">
+      <div class="section-header" style="margin-bottom:0">
+        <span class="section-tag">Latest Episodes</span>
+        <h2 class="section-title">Fresh from the <em>feed</em></h2>
+      </div>
+      <a href="#" onclick="showPage('episodes')" class="link-arrow">
+        All Episodes
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+    <div style="margin-top:36px"></div>
+    <div class="episodes-grid">
+
+      <div class="episode-card fade-up">
+        <div class="episode-card-thumb">
+          <div class="thumb-pattern"></div>
+          <span class="episode-num">#182</span>
+          <button class="play-btn" aria-label="Play episode"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+        </div>
+        <div class="episode-card-body">
+          <div class="episode-meta">
+            <span class="episode-tag">Strategy</span>
+            <span class="episode-dur">52 min</span>
+          </div>
+          <h3>Why Your 5-Year Plan Is Already Obsolete</h3>
+          <p>Unpacking why rigid long-term planning fails—and the adaptive frameworks that actually help you stay ahead in a volatile market.</p>
+          <div class="episode-guest">
+            <div class="guest-avatar">SR</div>
+            <div>
+              <div class="guest-name">Sara Reeves</div>
+              <div class="guest-title-sm">Chief Strategy Officer, NovaTech</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="episode-card fade-up fade-up-1">
+        <div class="episode-card-thumb">
+          <div class="thumb-pattern" style="background-image:radial-gradient(circle at 70% 40%, rgba(16,217,160,.15) 0%, transparent 60%),radial-gradient(circle at 20% 80%, rgba(6,182,212,.1) 0%, transparent 50%)"></div>
+          <span class="episode-num">#181</span>
+          <button class="play-btn" aria-label="Play episode"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+        </div>
+        <div class="episode-card-body">
+          <div class="episode-meta">
+            <span class="episode-tag">Leadership</span>
+            <span class="episode-dur">48 min</span>
+          </div>
+          <h3>Building Culture When Your Team Is Everywhere</h3>
+          <p>How distributed-first leaders are creating belonging, accountability, and innovation without ever sharing a physical office.</p>
+          <div class="episode-guest">
+            <div class="guest-avatar">MK</div>
+            <div>
+              <div class="guest-name">Marcus King</div>
+              <div class="guest-title-sm">Founder, RemoteOS</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="episode-card fade-up fade-up-2">
+        <div class="episode-card-thumb">
+          <div class="thumb-pattern" style="background-image:radial-gradient(circle at 50% 60%, rgba(14,116,144,.2) 0%, transparent 60%)"></div>
+          <span class="episode-num">#180</span>
+          <button class="play-btn" aria-label="Play episode"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+        </div>
+        <div class="episode-card-body">
+          <div class="episode-meta">
+            <span class="episode-tag">Finance</span>
+            <span class="episode-dur">61 min</span>
+          </div>
+          <h3>Raising Capital Without Losing Your Vision</h3>
+          <p>A candid conversation about navigating investor relationships, term sheets, and staying founder-led through Series B.</p>
+          <div class="episode-guest">
+            <div class="guest-avatar">AL</div>
+            <div>
+              <div class="guest-name">Aisha Lim</div>
+              <div class="guest-title-sm">Co-Founder, Greenpath Ventures</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Pull Quote -->
+  <div class="dark-band">
+    <div class="quote-block">
+      <div class="quote-icon">"</div>
+      <p class="quote-text">Beyond the Plan doesn't just interview successful people—it excavates the thinking that made them successful. This is the podcast I wish existed when I was starting out.</p>
+      <div class="quote-author">— Listener Review, Apple Podcasts ★★★★★</div>
+    </div>
+  </div>
+
+  <!-- Host Teaser -->
+  <section class="section">
+    <div class="two-col" style="align-items:center">
+      <div>
+        <span class="chip">Meet the Host</span>
+        <h2 class="section-title" style="margin-bottom:18px">Conversations<br>led by <em>curiosity</em></h2>
+        <p style="color:var(--muted);line-height:1.8;margin-bottom:18px">With over a decade at the intersection of strategy, entrepreneurship, and storytelling, your host brings the questions that other shows are afraid to ask.</p>
+        <p style="color:var(--muted);line-height:1.8;margin-bottom:28px">Every episode is a masterclass disguised as a conversation—structured to deliver value in the first five minutes and keep you riveted to the end.</p>
+        <button class="btn-outline" onclick="showPage('host')">
+          Learn More
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+      <div style="background:linear-gradient(135deg,#0d3b4f 0%,#0e7490 50%,#083344 100%);border-radius:var(--radius-lg);padding:48px;text-align:center;border:1px solid var(--border);position:relative;overflow:hidden">
+        <div style="position:absolute;inset:0;background-image:radial-gradient(circle at 50% 40%, rgba(16,217,160,.12) 0%, transparent 60%)"></div>
+        <div style="font-family:var(--font-display);font-size:5rem;font-weight:700;color:rgba(255,255,255,.06);position:absolute;top:10px;left:20px;line-height:1">BTP</div>
+        <div style="position:relative;width:100px;height:100px;border-radius:50%;background:var(--grad-teal);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-family:var(--font-display);font-size:2.2rem;font-weight:700;color:var(--navy);border:4px solid rgba(16,217,160,.3)">JD</div>
+        <h3 style="font-family:var(--font-display);font-size:1.5rem;color:var(--white);position:relative">Jordan Drake</h3>
+        <p style="font-size:.82rem;color:var(--mint);margin-top:4px;letter-spacing:.06em;text-transform:uppercase;font-weight:600;position:relative">Host &amp; Executive Producer</p>
+        <p style="font-size:.84rem;color:var(--muted);margin-top:14px;line-height:1.65;position:relative">Award-winning journalist, 3× bestselling author, and advisor to Fortune 500 companies on strategic communications.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter Strip -->
+  <div style="background:linear-gradient(135deg,#0d3b4f 0%,#083344 100%);padding:70px 5%;text-align:center;border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+    <span class="chip">Stay in the Loop</span>
+    <h2 style="font-family:var(--font-display);font-size:clamp(2rem,4vw,3rem);font-weight:700;color:var(--white);margin-bottom:10px">Never miss an episode</h2>
+    <p style="color:var(--muted);max-width:460px;margin:0 auto 32px;font-size:.92rem;line-height:1.75">Get episode summaries, guest spotlights, and exclusive resources delivered every Tuesday morning.</p>
+    <div class="newsletter-form" style="max-width:480px">
+      <input type="email" placeholder="Enter your email address" id="homeEmail" />
+      <button onclick="handleSubscribe('homeEmail')">Subscribe</button>
+    </div>
+    <p style="font-size:.72rem;color:var(--muted);margin-top:14px;letter-spacing:.04em">No spam. Unsubscribe anytime. 8,400+ subscribers.</p>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>Beyond the Plan</h3>
+        <p>Real conversations with the world's most forward-thinking leaders, founders, and changemakers—recorded weekly since 2020.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Show</h4>
+        <ul>
+          <li><a href="#" onclick="showPage('episodes')">All Episodes</a></li>
+          <li><a href="#" onclick="showPage('guests')">Past Guests</a></li>
+          <li><a href="#" onclick="showPage('host')">About the Host</a></li>
+          <li><a href="#" onclick="showPage('hub')">Knowledge Hub</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Listen On</h4>
+        <ul>
+          <li><a href="#">Spotify</a></li>
+          <li><a href="#">Apple Podcasts</a></li>
+          <li><a href="#">YouTube</a></li>
+          <li><a href="#">Amazon Music</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Work Together</h4>
+        <ul>
+          <li><a href="#" onclick="showPage('become-guest')">Become a Guest</a></li>
+          <li><a href="#" onclick="showPage('sponsors')">Sponsorship</a></li>
+          <li><a href="#" onclick="showPage('subscribe')">Newsletter</a></li>
+          <li><a href="mailto:hello@beyondtheplan.fm">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Beyond the Plan. All rights reserved.</p>
+      <div class="social-row">
+        <a href="#" aria-label="Twitter">𝕏</a>
+        <a href="#" aria-label="LinkedIn">in</a>
+        <a href="#" aria-label="Instagram">ig</a>
+        <a href="#" aria-label="YouTube">▶</a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ===================== EPISODES PAGE ===================== -->
+<div class="page" id="page-episodes">
+  <div class="page-hero">
+    <div class="bg-grid"></div>
+    <div class="page-hero-inner">
+      <span class="chip">180+ Episodes</span>
+      <h1>All <em>Episodes</em></h1>
+      <p>Browse the full library. Stream instantly or jump to your favourite platform. New episodes drop every Tuesday.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="filter-bar">
+      <button class="filter-btn active">All</button>
+      <button class="filter-btn">Strategy</button>
+      <button class="filter-btn">Leadership</button>
+      <button class="filter-btn">Finance</button>
+      <button class="filter-btn">Marketing</button>
+      <button class="filter-btn">Tech & AI</button>
+      <button class="filter-btn">Mindset</button>
+    </div>
+
+    <div class="episodes-grid" id="episodesList">
+      <!-- Episode items generated via JS -->
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand"><h3>Beyond the Plan</h3><p>New episodes every Tuesday.</p></div>
+      <div class="footer-col"><h4>Show</h4><ul><li><a href="#" onclick="showPage('guests')">Guests</a></li><li><a href="#" onclick="showPage('hub')">Knowledge Hub</a></li></ul></div>
+      <div class="footer-col"><h4>Listen</h4><ul><li><a href="#">Spotify</a></li><li><a href="#">Apple Podcasts</a></li></ul></div>
+      <div class="footer-col"><h4>Contact</h4><ul><li><a href="mailto:hello@beyondtheplan.fm">Email Us</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 Beyond the Plan.</p><div class="social-row"><a href="#">𝕏</a><a href="#">in</a></div></div>
+  </footer>
+</div>
+
+<!-- ===================== GUESTS PAGE ===================== -->
+<div class="page" id="page-guests">
+  <div class="page-hero">
+    <div class="bg-grid"></div>
+    <div class="page-hero-inner">
+      <span class="chip">120+ Guests</span>
+      <h1>Past <em>Guests</em></h1>
+      <p>World-class founders, executives, investors, and innovators who've shared their unfiltered playbook on Beyond the Plan.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="guests-grid">
+
+      <div class="guest-card fade-up">
+        <div class="guest-card-avatar">SR</div>
+        <h3>Sara Reeves</h3>
+        <div class="role">Chief Strategy Officer</div>
+        <div class="company">NovaTech Global</div>
+        <p>Pioneer of adaptive planning frameworks adopted by over 300 mid-market companies worldwide.</p>
+        <a href="#" class="guest-ep-link" onclick="showPage('episodes')">Ep. #182 →</a>
+      </div>
+
+      <div class="guest-card fade-up fade-up-1">
+        <div class="guest-card-avatar" style="background:linear-gradient(135deg,#0d3b4f,#10d9a0)">MK</div>
+        <h3>Marcus King</h3>
+        <div class="role">Founder & CEO</div>
+        <div class="company">RemoteOS</div>
+        <p>Built a 400-person remote-first company from a spare bedroom. Named Forbes 30 Under 30.</p>
+        <a href="#" class="guest-ep-link" onclick="showPage('episodes')">Ep. #181 →</a>
+      </div>
+
+      <div class="guest-card fade-up fade-up-2">
+        <div class="guest-card-avatar" style="background:linear-gradient(135deg,#083344,#06b6d4)">AL</div>
+        <h3>Aisha Lim</h3>
+        <div class="role">Co-Founder</div>
+        <div class="company">Greenpath Ventures</div>
+        <p>Impact investor with a $200M portfolio spanning climate tech and sustainable infrastructure.</p>
+        <a href="#" class="guest-ep-link" onclick="showPage('episodes')">Ep. #180 →</a>
+      </div>
+
+      <div class="guest-card fade-up fade-up-3">
+        <div class="guest-card-avatar" style="background:linear-gradient(135deg,#0e7490,#10d9a0)">DW</div>
+        <h3>David Wu</h3>
+        <div class="role">VP of Product</div>
+        <div class="company">Stripe</div>
+        <p>Led the launch of Stripe Terminal globally. Speaker, author of "Ship It Differently."</p>
+        <a href="#" class="guest-ep-link" onclick="showPage('episodes')">Ep. #179 →</a>
+      </div>
+
+      <div class="guest-card fade-up">
+        <div class="guest-card-avatar" style="background:linear-gradient(135deg,#0a1628,#0e7490)">PC</div>
+        <h3>Priya Chopra</h3>
+        <div class="role">Chief Marketing Officer</div>
+        <div class="company">BrandForward</div>
+        <p>Turned a niche B2B software company into a category-defining brand with 10× revenue growth.</p>
+        <a href="#" class="guest-ep-link" onclick="showPage('episodes')">Ep. #178 →</a>
+      </div>
+
+      <div class="guest-card fade-up fade-up-1">
+        <div class="guest-card-avatar" style="background:linear-gradient(135deg,#083344,#10d9a0)">TN</div>
+        <h3>Tom Nakamura</h3>
+        <div class="role">Founder</div>
+        <div class="company">ClearPath AI</div>
+        <p>AI entrepreneur who built and sold two companies before 35. Now advising the next wave of AI startups.</p>
+        <a href="#" class="guest-ep-link" onclick="showPage('episodes')">Ep. #177 →</a>
+      </div>
+
+      <div class="guest-card fade-up fade-up-2">
+        <div class="guest-card-avatar" style="background:linear-gradient(135deg,#0d3b4f,#06b6d4)">EB</div>
+        <h3>Elena Barros</h3>
+        <div class="role">Partner</div>
+        <div class="company">Horizon Capital</div>
+        <p>Top VC with investments in 22 unicorns. Author of the Founder's Fundraising Manifesto.</p>
+        <a href="#" class="guest-ep-link" onclick="showPage('episodes')">Ep. #176 →</a>
+      </div>
+
+      <div class="guest-card fade-up fade-up-3">
+        <div class="guest-card-avatar" style="background:linear-gradient(135deg,#0e7490,#083344)">RO</div>
+        <h3>Robert Osei</h3>
+        <div class="role">Leadership Coach</div>
+        <div class="company">Osei Consulting</div>
+        <p>Executive coach to CEOs and political leaders across 18 countries on five continents.</p>
+        <a href="#" class="guest-ep-link" onclick="showPage('episodes')">Ep. #175 →</a>
+      </div>
+
+    </div>
+  </section>
+
+  <div style="background:linear-gradient(135deg,#0d3b4f,#083344);padding:60px 5%;text-align:center;border-top:1px solid var(--border)">
+    <h2 style="font-family:var(--font-display);font-size:clamp(1.8rem,3.5vw,2.5rem);color:var(--white);margin-bottom:10px">Want to join this lineup?</h2>
+    <p style="color:var(--muted);max-width:440px;margin:0 auto 28px;font-size:.9rem;line-height:1.75">We're always looking for bold, authentic voices with a story worth telling.</p>
+    <button class="btn-primary" onclick="showPage('become-guest')">Apply to Be a Guest</button>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand"><h3>Beyond the Plan</h3><p>Real conversations with world-class minds.</p></div>
+      <div class="footer-col"><h4>Show</h4><ul><li><a href="#" onclick="showPage('episodes')">Episodes</a></li><li><a href="#" onclick="showPage('host')">Host</a></li></ul></div>
+      <div class="footer-col"><h4>Platforms</h4><ul><li><a href="#">Spotify</a></li><li><a href="#">Apple Podcasts</a></li></ul></div>
+      <div class="footer-col"><h4>Contact</h4><ul><li><a href="mailto:hello@beyondtheplan.fm">hello@beyondtheplan.fm</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 Beyond the Plan.</p><div class="social-row"><a href="#">𝕏</a><a href="#">in</a></div></div>
+  </footer>
+</div>
+
+<!-- ===================== HOST PAGE ===================== -->
+<div class="page" id="page-host">
+  <section class="section" style="padding-top:90px">
+    <div class="host-layout">
+      <div class="host-photo-wrap">
+        <div class="host-photo">
+          <div class="host-photo-bg"></div>
+          <div class="host-photo-initials">JD</div>
+          <div style="position:relative;z-index:1;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;padding-bottom:20px">
+            <div style="width:140px;height:140px;border-radius:50%;background:var(--grad-teal);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:3.5rem;font-weight:700;color:var(--navy);border:5px solid rgba(16,217,160,.3);margin-bottom:16px">JD</div>
+          </div>
+          <div class="host-photo-card">
+            <h3>Jordan Drake</h3>
+            <p>Host & Executive Producer</p>
+          </div>
+        </div>
+      </div>
+      <div class="host-content">
+        <span class="chip">About the Host</span>
+        <h1>Where strategy<br>meets <em>story</em></h1>
+        <div class="host-headline">Jordan Drake · Host & Executive Producer</div>
+        <p>Jordan Drake has spent the better part of fifteen years asking the questions that leaders wish someone would ask—and getting the candid, unvarnished answers their PR teams would rather you never heard.</p>
+        <p>As a former investigative journalist turned strategic advisor, Jordan brings a rare combination of narrative craft and business acumen to every conversation. The result is a podcast that feels like a masterclass wrapped in a story.</p>
+        <p>Before launching Beyond the Plan, Jordan served as managing editor at two national business publications, advised C-suite executives at Fortune 500 companies on strategic communications, and wrote three books on leadership agility—all of which became bestsellers in their categories.</p>
+        <p>The show has since grown to over 50,000 monthly listeners across 80+ countries, earned placement in Apple Podcasts' Top 100 Business charts, and been cited in The Wall Street Journal, Harvard Business Review, and Fast Company.</p>
+
+        <div class="host-credentials">
+          <div class="cred-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+            3× Bestselling Author
+          </div>
+          <div class="cred-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+            15 Yrs Experience
+          </div>
+          <div class="cred-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            50K+ Monthly Listeners
+          </div>
+          <div class="cred-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            Apple Top 100 Business
+          </div>
+        </div>
+
+        <div class="host-social">
+          <a href="#" class="social-btn">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.747l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            Twitter / X
+          </a>
+          <a href="#" class="social-btn">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            LinkedIn
+          </a>
+          <a href="#" class="social-btn">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            YouTube
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand"><h3>Beyond the Plan</h3><p>Hosted by Jordan Drake. New episodes every Tuesday.</p></div>
+      <div class="footer-col"><h4>Show</h4><ul><li><a href="#" onclick="showPage('episodes')">Episodes</a></li><li><a href="#" onclick="showPage('guests')">Guests</a></li></ul></div>
+      <div class="footer-col"><h4>Platforms</h4><ul><li><a href="#">Spotify</a></li><li><a href="#">Apple Podcasts</a></li></ul></div>
+      <div class="footer-col"><h4>Contact</h4><ul><li><a href="mailto:hello@beyondtheplan.fm">hello@beyondtheplan.fm</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 Beyond the Plan.</p><div class="social-row"><a href="#">𝕏</a><a href="#">in</a></div></div>
+  </footer>
+</div>
+
+<!-- ===================== KNOWLEDGE HUB PAGE ===================== -->
+<div class="page" id="page-hub">
+  <div class="page-hero">
+    <div class="bg-grid"></div>
+    <div class="page-hero-inner">
+      <span class="chip">Free Resources</span>
+      <h1>Knowledge <em>Hub</em></h1>
+      <p>E-books, checklists, templates, and frameworks distilled from 180+ episodes—yours to download, free.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="section-tag" style="margin-bottom:24px">E-Books</div>
+    <div class="resources-grid">
+
+      <div class="resource-card fade-up">
+        <div class="resource-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 6.25278V19.2528M12 6.25278C10.8321 5.47686 9.24649 5 7.5 5C5.75351 5 4.16789 5.47686 3 6.25278V19.2528C4.16789 18.4769 5.75351 18 7.5 18C9.24649 18 10.8321 18.4769 12 19.2528M12 6.25278C13.1679 5.47686 14.7535 5 16.5 5C18.2465 5 19.8321 5.47686 21 6.25278V19.2528C19.8321 18.4769 18.2465 18 16.5 18C14.7535 18 13.1679 18.4769 12 19.2528"/></svg>
+        </div>
+        <div class="resource-type">E-Book · 48 pages</div>
+        <h3>The Adaptive Strategy Playbook</h3>
+        <p>Build a planning system that thrives on uncertainty. Fourteen frameworks from the show's most-cited strategy episodes, curated and expanded.</p>
+        <a href="#" class="resource-cta" onclick="handleDownload()">
+          Download Free
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+        </a>
+      </div>
+
+      <div class="resource-card fade-up fade-up-1">
+        <div class="resource-icon" style="background:rgba(16,217,160,.1);border-color:rgba(16,217,160,.2)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color:var(--mint)"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+        </div>
+        <div class="resource-type" style="color:var(--mint)">Checklist · PDF</div>
+        <h3>Pre-Fundraise Readiness Checklist</h3>
+        <p>Forty-two questions every founder must answer before walking into a VC meeting. Based on Ep. #180 with Aisha Lim.</p>
+        <a href="#" class="resource-cta" style="color:var(--mint);border-color:rgba(16,217,160,.25);background:rgba(16,217,160,.08)" onclick="handleDownload()">
+          Download Free
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+        </a>
+      </div>
+
+      <div class="resource-card fade-up fade-up-2">
+        <div class="resource-icon" style="background:rgba(14,116,144,.1);border-color:rgba(14,116,144,.2)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color:var(--teal)"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </div>
+        <div class="resource-type" style="color:var(--teal)">Template · Spreadsheet</div>
+        <h3>90-Day Leadership Onboarding Template</h3>
+        <p>The exact framework used by three of our past guests to successfully onboard into C-suite roles without disrupting culture.</p>
+        <a href="#" class="resource-cta" style="color:var(--seafoam);border-color:rgba(14,116,144,.3);background:rgba(14,116,144,.08)" onclick="handleDownload()">
+          Download Free
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+        </a>
+      </div>
+
+      <div class="resource-card fade-up">
+        <div class="resource-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V9z"/><polyline points="13 2 13 9 20 9"/></svg>
+        </div>
+        <div class="resource-type">Guide · PDF</div>
+        <h3>Building a Remote-First Culture: A Field Guide</h3>
+        <p>Practical advice from Marcus King (Ep. #181) on hiring, communication rituals, and keeping distributed teams deeply aligned.</p>
+        <a href="#" class="resource-cta" onclick="handleDownload()">
+          Download Free
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+        </a>
+      </div>
+
+      <div class="resource-card fade-up fade-up-1">
+        <div class="resource-icon" style="background:rgba(16,217,160,.1);border-color:rgba(16,217,160,.2)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color:var(--mint)"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+        </div>
+        <div class="resource-type" style="color:var(--mint)">Checklist · 1 page</div>
+        <h3>Weekly Deep Work Planner</h3>
+        <p>A single-page planning system inspired by insights from our Mindset episodes. Designed to protect three hours of uninterrupted focus every day.</p>
+        <a href="#" class="resource-cta" style="color:var(--mint);border-color:rgba(16,217,160,.25);background:rgba(16,217,160,.08)" onclick="handleDownload()">
+          Download Free
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+        </a>
+      </div>
+
+      <div class="resource-card fade-up fade-up-2" style="border-style:dashed;opacity:.6;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:280px">
+        <div style="font-size:2.5rem;margin-bottom:12px">+</div>
+        <h3 style="font-family:var(--font-display);font-size:1.1rem;color:var(--muted)">More resources coming</h3>
+        <p style="font-size:.82rem;color:rgba(168,196,204,.5);margin-top:8px">Subscribe to the newsletter to be notified when new resources drop.</p>
+        <button class="btn-outline" style="margin-top:20px;font-size:.78rem;padding:10px 20px" onclick="showPage('subscribe')">Get Notified</button>
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand"><h3>Beyond the Plan</h3><p>Free resources from 180+ episodes.</p></div>
+      <div class="footer-col"><h4>Show</h4><ul><li><a href="#" onclick="showPage('episodes')">Episodes</a></li><li><a href="#" onclick="showPage('guests')">Guests</a></li></ul></div>
+      <div class="footer-col"><h4>Platforms</h4><ul><li><a href="#">Spotify</a></li><li><a href="#">Apple Podcasts</a></li></ul></div>
+      <div class="footer-col"><h4>Contact</h4><ul><li><a href="mailto:hello@beyondtheplan.fm">hello@beyondtheplan.fm</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 Beyond the Plan.</p><div class="social-row"><a href="#">𝕏</a><a href="#">in</a></div></div>
+  </footer>
+</div>
+
+<!-- ===================== SPONSORS PAGE ===================== -->
+<div class="page" id="page-sponsors">
+  <div class="page-hero">
+    <div class="bg-grid"></div>
+    <div class="page-hero-inner">
+      <span class="chip">Partner With Us</span>
+      <h1>Reach the <em>Decision‑Makers</em></h1>
+      <p>Beyond the Plan attracts high-intent listeners at the top of their fields—founders, executives, and investors who act on what they hear.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="sponsor-stats">
+      <div class="s-stat"><div class="num">50<span>K+</span></div><div class="lbl">Monthly Listeners</div></div>
+      <div class="s-stat"><div class="num">82<span>%</span></div><div class="lbl">Decision-Makers</div></div>
+      <div class="s-stat"><div class="num">4.9<span>★</span></div><div class="lbl">Avg Rating</div></div>
+      <div class="s-stat"><div class="num">80<span>+</span></div><div class="lbl">Countries</div></div>
+      <div class="s-stat"><div class="num">68<span>%</span></div><div class="lbl">Completion Rate</div></div>
+    </div>
+
+    <div class="section-tag" style="margin-bottom:8px">Current Partners</div>
+    <h2 class="section-title" style="margin-bottom:32px">Trusted by <em>great</em> brands</h2>
+
+    <div class="sponsor-tiers">
+      <div>
+        <div class="sponsor-tier-label">Presenting Sponsors</div>
+        <div class="sponsor-logos">
+          <div class="sponsor-logo-card"><span>Horizon Capital</span></div>
+          <div class="sponsor-logo-card"><span>Vantage AI</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="sponsor-tier-label">Supporting Sponsors</div>
+        <div class="sponsor-logos">
+          <div class="sponsor-logo-card"><span>BuildStack</span></div>
+          <div class="sponsor-logo-card"><span>NovaLearn</span></div>
+          <div class="sponsor-logo-card"><span>ClearPath</span></div>
+          <div class="sponsor-logo-card"><span>Meridian</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:72px">
+      <span class="section-tag">Packages</span>
+      <h2 class="section-title" style="margin-bottom:8px">Sponsorship <em>options</em></h2>
+      <p style="color:var(--muted);max-width:500px;margin-bottom:36px;font-size:.9rem;line-height:1.75">Every package includes host-read ads, episode placement, and a dedicated link in our show notes. Custom packages available on request.</p>
+    </div>
+
+    <div class="sponsor-packages">
+      <div class="pkg-card">
+        <h3>Episode Drop</h3>
+        <div class="pkg-price">$800 <span>/ episode</span></div>
+        <ul class="pkg-features">
+          <li>1× host-read mid-roll (60 sec)</li>
+          <li>Show notes link</li>
+          <li>Social story mention</li>
+          <li>Download reporting</li>
+        </ul>
+        <button class="btn-outline" style="width:100%;justify-content:center" onclick="showPage('sponsors')">Enquire</button>
+      </div>
+      <div class="pkg-card featured">
+        <div class="pkg-badge">Most Popular</div>
+        <h3>Monthly Partner</h3>
+        <div class="pkg-price">$2,800 <span>/ month</span></div>
+        <ul class="pkg-features">
+          <li>4 episodes (pre + mid roll)</li>
+          <li>Newsletter mention × 4</li>
+          <li>Logo on website</li>
+          <li>Social post × 2</li>
+          <li>Campaign analytics report</li>
+        </ul>
+        <button class="btn-primary" style="width:100%;justify-content:center" onclick="handleContact()">Get Started</button>
+      </div>
+      <div class="pkg-card">
+        <h3>Season Presenting</h3>
+        <div class="pkg-price">Custom</div>
+        <ul class="pkg-features">
+          <li>Exclusive season naming rights</li>
+          <li>All episodes (pre + mid + end)</li>
+          <li>Dedicated episode feature</li>
+          <li>Full website integration</li>
+          <li>Quarterly strategy calls</li>
+        </ul>
+        <button class="btn-outline" style="width:100%;justify-content:center" onclick="handleContact()">Contact Us</button>
+      </div>
+    </div>
+
+    <div style="margin-top:60px;text-align:center">
+      <p style="color:var(--muted);font-size:.9rem;margin-bottom:20px">Want to discuss a custom package?</p>
+      <a href="mailto:sponsors@beyondtheplan.fm" style="color:var(--cyan);font-weight:600;font-size:.95rem;display:inline-flex;align-items:center;gap:8px">
+        sponsors@beyondtheplan.fm
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand"><h3>Beyond the Plan</h3><p>50,000+ monthly decision-makers.</p></div>
+      <div class="footer-col"><h4>Show</h4><ul><li><a href="#" onclick="showPage('episodes')">Episodes</a></li><li><a href="#" onclick="showPage('guests')">Guests</a></li></ul></div>
+      <div class="footer-col"><h4>Platforms</h4><ul><li><a href="#">Spotify</a></li><li><a href="#">Apple Podcasts</a></li></ul></div>
+      <div class="footer-col"><h4>Contact</h4><ul><li><a href="mailto:sponsors@beyondtheplan.fm">sponsors@beyondtheplan.fm</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 Beyond the Plan.</p><div class="social-row"><a href="#">𝕏</a><a href="#">in</a></div></div>
+  </footer>
+</div>
+
+<!-- ===================== BECOME A GUEST PAGE ===================== -->
+<div class="page" id="page-become-guest">
+  <div class="page-hero">
+    <div class="bg-grid"></div>
+    <div class="page-hero-inner">
+      <span class="chip">Apply Now</span>
+      <h1>Become a <em>Guest</em></h1>
+      <p>We're always looking for distinctive voices with a story worth sharing. Tell us about yourself and we'll be in touch within 5 business days.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="two-col">
+      <div>
+        <h2 class="section-title" style="margin-bottom:18px">Who we <em>look for</em></h2>
+        <p style="color:var(--muted);line-height:1.8;margin-bottom:24px">Beyond the Plan is not a platform for polished talking points. We want guests who've lived their story—the pivots, the failures, the unexpected breakthroughs.</p>
+
+        <div class="checklist">
+          <li><span class="icon">✓</span> Founders, executives, or operators with at least 5 years of hands-on experience</li>
+          <li><span class="icon">✓</span> A clear, specific perspective—not a generic "thought leader" pitch</li>
+          <li><span class="icon">✓</span> Comfortable with candid, unscripted conversation (no pre-approved questions)</li>
+          <li><span class="icon">✓</span> A story that will genuinely change how our listeners think or act</li>
+          <li><span class="icon">✓</span> Reliable internet connection and quiet recording space</li>
+        </div>
+
+        <h3 style="font-family:var(--font-display);font-size:1.3rem;color:var(--white);margin:32px 0 16px">Our audience</h3>
+        <div class="audience-grid">
+          <div class="audience-card"><div class="emoji">🚀</div><p>Founders & Operators</p></div>
+          <div class="audience-card"><div class="emoji">💼</div><p>C-Suite Executives</p></div>
+          <div class="audience-card"><div class="emoji">💡</div><p>Investors & VCs</p></div>
+          <div class="audience-card"><div class="emoji">📈</div><p>Growth Leaders</p></div>
+        </div>
+
+        <div style="background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);padding:20px 22px;margin-top:32px">
+          <p style="font-size:.82rem;color:var(--muted);line-height:1.7"><strong style="color:var(--seafoam)">Note:</strong> We do not accept paid guest placements. All guests are selected purely on merit and fit for our audience.</p>
+        </div>
+      </div>
+
+      <div>
+        <div class="form-card">
+          <h3 style="font-family:var(--font-display);font-size:1.5rem;color:var(--white);margin-bottom:24px">Guest application</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="g-first">First Name</label>
+              <input id="g-first" type="text" placeholder="Jordan" />
+            </div>
+            <div class="form-group">
+              <label for="g-last">Last Name</label>
+              <input id="g-last" type="text" placeholder="Drake" />
+            </div>
+            <div class="form-group">
+              <label for="g-email">Email Address</label>
+              <input id="g-email" type="email" placeholder="you@company.com" />
+            </div>
+            <div class="form-group">
+              <label for="g-role">Current Role</label>
+              <input id="g-role" type="text" placeholder="CEO, Founder, CMO…" />
+            </div>
+            <div class="form-group">
+              <label for="g-company">Company / Organisation</label>
+              <input id="g-company" type="text" placeholder="Acme Corp" />
+            </div>
+            <div class="form-group">
+              <label for="g-linkedin">LinkedIn Profile URL</label>
+              <input id="g-linkedin" type="url" placeholder="linkedin.com/in/you" />
+            </div>
+            <div class="form-group full">
+              <label for="g-topic">Proposed Topic / Angle</label>
+              <textarea id="g-topic" placeholder="What specific insight, story, or framework would you share? Why does it matter to our audience right now?"></textarea>
+            </div>
+            <div class="form-group full">
+              <label for="g-why">Why Beyond the Plan?</label>
+              <textarea id="g-why" placeholder="Tell us what makes you a great fit for this show specifically…" style="min-height:100px"></textarea>
+            </div>
+            <div class="form-group full">
+              <label for="g-hear">How did you hear about us?</label>
+              <select id="g-hear">
+                <option value="">Select an option</option>
+                <option>Spotify</option>
+                <option>Apple Podcasts</option>
+                <option>Past Guest Referral</option>
+                <option>LinkedIn</option>
+                <option>Twitter / X</option>
+                <option>Google Search</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+          <button class="form-submit" onclick="handleFormSubmit()">Submit Application</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand"><h3>Beyond the Plan</h3><p>Share your story with 50,000+ listeners.</p></div>
+      <div class="footer-col"><h4>Show</h4><ul><li><a href="#" onclick="showPage('episodes')">Episodes</a></li><li><a href="#" onclick="showPage('guests')">Past Guests</a></li></ul></div>
+      <div class="footer-col"><h4>Platforms</h4><ul><li><a href="#">Spotify</a></li><li><a href="#">Apple Podcasts</a></li></ul></div>
+      <div class="footer-col"><h4>Contact</h4><ul><li><a href="mailto:guests@beyondtheplan.fm">guests@beyondtheplan.fm</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 Beyond the Plan.</p><div class="social-row"><a href="#">𝕏</a><a href="#">in</a></div></div>
+  </footer>
+</div>
+
+<!-- ===================== SUBSCRIBE PAGE ===================== -->
+<div class="page" id="page-subscribe">
+
+  <div class="subscribe-hero">
+    <div class="bg-glow"></div>
+    <span class="chip" style="position:relative">Never Miss an Episode</span>
+    <h1>Subscribe to<br><em>Beyond the Plan</em></h1>
+    <p>Join 8,400+ subscribers who get episode summaries, exclusive resources, and guest spotlights every Tuesday morning. Free, forever.</p>
+    <div class="newsletter-form">
+      <input type="email" placeholder="Your email address" id="subEmail" />
+      <button onclick="handleSubscribe('subEmail')">Subscribe Free</button>
+    </div>
+    <p style="font-size:.72rem;color:rgba(168,196,204,.5);margin-top:14px;position:relative">No spam. Unsubscribe anytime.</p>
+  </div>
+
+  <section class="section">
+    <div class="section-header text-center" style="max-width:600px;margin:0 auto 48px">
+      <span class="section-tag">Listen Everywhere</span>
+      <h2 class="section-title">Pick your <em>platform</em></h2>
+      <p class="section-desc" style="margin:12px auto 0">One tap to follow and never miss a new drop.</p>
+    </div>
+    <div class="platform-grid">
+      <div class="platform-card">
+        <div class="icon">🎵</div>
+        <h4>Spotify</h4>
+        <p>Follow on Spotify</p>
+      </div>
+      <div class="platform-card">
+        <div class="icon">🎙️</div>
+        <h4>Apple Podcasts</h4>
+        <p>Subscribe on Apple</p>
+      </div>
+      <div class="platform-card">
+        <div class="icon">▶️</div>
+        <h4>YouTube</h4>
+        <p>Watch on YouTube</p>
+      </div>
+      <div class="platform-card">
+        <div class="icon">🎧</div>
+        <h4>Amazon Music</h4>
+        <p>Listen on Amazon</p>
+      </div>
+      <div class="platform-card">
+        <div class="icon">📻</div>
+        <h4>Google Podcasts</h4>
+        <p>Add on Google</p>
+      </div>
+      <div class="platform-card">
+        <div class="icon">🔗</div>
+        <h4>RSS Feed</h4>
+        <p>Subscribe via RSS</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="dark-band" style="padding:70px 5%;text-align:center">
+    <span class="chip">What You Get</span>
+    <h2 style="font-family:var(--font-display);font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:700;color:var(--white);margin-bottom:36px">Inside the newsletter</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;max-width:900px;margin:0 auto">
+      <div style="background:rgba(14,116,144,.1);border:1px solid var(--border);border-radius:var(--radius);padding:24px 20px;text-align:center">
+        <div style="font-size:1.8rem;margin-bottom:10px">📝</div>
+        <h4 style="font-size:.9rem;font-weight:600;color:var(--white);margin-bottom:6px">Episode Summaries</h4>
+        <p style="font-size:.78rem;color:var(--muted);line-height:1.6">Key takeaways in 3 bullet points. Skim or dive deep.</p>
+      </div>
+      <div style="background:rgba(14,116,144,.1);border:1px solid var(--border);border-radius:var(--radius);padding:24px 20px;text-align:center">
+        <div style="font-size:1.8rem;margin-bottom:10px">🎁</div>
+        <h4 style="font-size:.9rem;font-weight:600;color:var(--white);margin-bottom:6px">Exclusive Resources</h4>
+        <p style="font-size:.78rem;color:var(--muted);line-height:1.6">Subscriber-only templates, frameworks, and tools.</p>
+      </div>
+      <div style="background:rgba(14,116,144,.1);border:1px solid var(--border);border-radius:var(--radius);padding:24px 20px;text-align:center">
+        <div style="font-size:1.8rem;margin-bottom:10px">👤</div>
+        <h4 style="font-size:.9rem;font-weight:600;color:var(--white);margin-bottom:6px">Guest Spotlights</h4>
+        <p style="font-size:.78rem;color:var(--muted);line-height:1.6">Deep-dives on upcoming guests before episodes drop.</p>
+      </div>
+      <div style="background:rgba(14,116,144,.1);border:1px solid var(--border);border-radius:var(--radius);padding:24px 20px;text-align:center">
+        <div style="font-size:1.8rem;margin-bottom:10px">🔔</div>
+        <h4 style="font-size:.9rem;font-weight:600;color:var(--white);margin-bottom:6px">First-Access Drops</h4>
+        <p style="font-size:.78rem;color:var(--muted);line-height:1.6">New resources and Knowledge Hub updates first.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand"><h3>Beyond the Plan</h3><p>Real conversations with world-class minds. Every Tuesday.</p></div>
+      <div class="footer-col"><h4>Show</h4><ul><li><a href="#" onclick="showPage('episodes')">Episodes</a></li><li><a href="#" onclick="showPage('guests')">Guests</a></li></ul></div>
+      <div class="footer-col"><h4>Platforms</h4><ul><li><a href="#">Spotify</a></li><li><a href="#">Apple Podcasts</a></li></ul></div>
+      <div class="footer-col"><h4>Contact</h4><ul><li><a href="mailto:hello@beyondtheplan.fm">hello@beyondtheplan.fm</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 Beyond the Plan.</p><div class="social-row"><a href="#">𝕏</a><a href="#">in</a></div></div>
+  </footer>
+</div>
+
+<!-- ===== TOAST ===== -->
+<div class="toast" id="toast">
+  <span class="check">✓</span>
+  <span id="toast-msg">Done!</span>
+</div>
+
+<!-- ===== SCRIPTS ===== -->
+<script>
+  // ---- Navigation ----
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + id).classList.add('active');
+    document.querySelectorAll('.nav-links a').forEach(a => {
+      a.classList.toggle('active', a.dataset.page === id);
+    });
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
+
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+
+  // ---- Navbar scroll ----
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // ---- Filter buttons ----
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+
+  // ---- Generate Episodes List ----
+  const episodes = [
+    { num:182, tag:'Strategy',   dur:'52 min', title:'Why Your 5-Year Plan Is Already Obsolete',             guest:'Sara Reeves',   role:'CSO, NovaTech' },
+    { num:181, tag:'Leadership', dur:'48 min', title:'Building Culture When Your Team Is Everywhere',        guest:'Marcus King',   role:'Founder, RemoteOS' },
+    { num:180, tag:'Finance',    dur:'61 min', title:'Raising Capital Without Losing Your Vision',           guest:'Aisha Lim',    role:'Co-Founder, Greenpath' },
+    { num:179, tag:'Tech & AI',  dur:'44 min', title:'Product-Led Growth in a Post-SaaS World',              guest:'David Wu',     role:'VP Product, Stripe' },
+    { num:178, tag:'Marketing',  dur:'57 min', title:'Brand as Competitive Moat',                            guest:'Priya Chopra', role:'CMO, BrandForward' },
+    { num:177, tag:'Tech & AI',  dur:'50 min', title:'Founding in AI: What Nobody Tells You',                guest:'Tom Nakamura', role:'Founder, ClearPath AI' },
+    { num:176, tag:'Finance',    dur:'63 min', title:'Inside the Mind of a Top VC',                         guest:'Elena Barros', role:'Partner, Horizon Capital' },
+    { num:175, tag:'Mindset',    dur:'42 min', title:'Executive Presence at Every Stage',                    guest:'Robert Osei',  role:'Leadership Coach' },
+    { num:174, tag:'Strategy',   dur:'55 min', title:'Ruthless Prioritisation: The CEO\'s Real Job',         guest:'Nina Patel',   role:'CEO, PulseHR' },
+    { num:173, tag:'Leadership', dur:'46 min', title:'From Employee to Owner: The Mindset Shift',            guest:'Carlos Vega',  role:'Founder, EQworks' },
+    { num:172, tag:'Marketing',  dur:'38 min', title:'Storytelling as Revenue Strategy',                    guest:'Lily Zhao',    role:'Head of Content, Notion' },
+    { num:171, tag:'Mindset',    dur:'52 min', title:'High Performance Without Burnout',                     guest:'Dr. Kay Roth', role:'Performance Psychologist' },
+  ];
+
+  const colors = ['#0d3b4f,#10d9a0','#083344,#06b6d4','#0e7490,#083344','#0a1628,#0e7490','#0d3b4f,#06b6d4','#083344,#10d9a0'];
+  const initials = s => s.split(' ').map(w=>w[0]).join('');
+
+  const grid = document.getElementById('episodesList');
+  if(grid) {
+    grid.innerHTML = episodes.map((ep,i) => `
+      <div class="episode-card fade-up" style="animation-delay:${(i%3)*0.1}s">
+        <div class="episode-card-thumb">
+          <div class="thumb-pattern" style="background-image:radial-gradient(circle at ${30+i*10}% 50%, rgba(16,217,160,.15) 0%, transparent 60%),radial-gradient(circle at 80% 30%, rgba(6,182,212,.1) 0%, transparent 50%)"></div>
+          <span class="episode-num">#${ep.num}</span>
+          <button class="play-btn" aria-label="Play episode"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+        </div>
+        <div class="episode-card-body">
+          <div class="episode-meta">
+            <span class="episode-tag">${ep.tag}</span>
+            <span class="episode-dur">${ep.dur}</span>
+          </div>
+          <h3>${ep.title}</h3>
+          <div class="episode-guest">
+            <div class="guest-avatar" style="background:linear-gradient(135deg,${colors[i%colors.length]})">${initials(ep.guest)}</div>
+            <div>
+              <div class="guest-name">${ep.guest}</div>
+              <div class="guest-title-sm">${ep.role}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // ---- Toast ----
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    document.getElementById('toast-msg').textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3500);
+  }
+
+  function handleSubscribe(inputId) {
+    const el = document.getElementById(inputId);
+    if(el && el.value.includes('@')) {
+      showToast('You\'re subscribed! Welcome to the community. 🎉');
+      el.value = '';
+    } else {
+      showToast('Please enter a valid email address.');
+    }
+  }
+
+  function handleDownload() { showToast('Download started! Check your downloads folder.'); }
+  function handleContact()  { showToast('Thanks! We\'ll be in touch within 2 business days.'); }
+
+  function handleFormSubmit() {
+    showToast('Application received! We\'ll review it and reply within 5 days.');
+  }
+
+  // ---- Intersection Observer for fade-up ----
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting) { e.target.style.animationPlayState = 'running'; }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-up').forEach(el => {
+    el.style.animationPlayState = 'paused';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
